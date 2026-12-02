@@ -1,13 +1,14 @@
 \usepackage{geometry}
 %\pagenumbering{gobble}
+\usepackage[autocompile]{gregoriotex}
 \usepackage{fontspec}
-\usepackage[english,french,ecclesiasticlatin.usej,activeacute]{babel}
-\babelprovide[hyphenrules=latin]{ecclesiasticlatin}
+\usepackage[english,french,ecclesiasticallatin.usej,activeacute]{babel}
+\babelprovide[hyphenrules=latin]{ecclesiasticallatin}
 
 % ---- Patterns (LuaTeX only) -------------------------------------------
 % N.B. a pattern replaces any existing one with the same letters
 % ("Renew pattern" in the log); TeX takes the max digit at each position.
-\babelpatterns[ecclesiasticlatin]{
+\babelpatterns[ecclesiasticallatin]{
   5mn  m6n
   5ct  c6t
   5pt  p6t
@@ -19,11 +20,11 @@
 }
 
 % ---- Hyphenmins: forbids isolated single-letter vowels ----------------
-\addto\extrasecclesiasticlatin{\lefthyphenmin=2 \righthyphenmin=2 }
+\addto\extrasecclesiasticallatin{\lefthyphenmin=2 \righthyphenmin=2 }
 
 % ---- One-offs ----------------------------------------------------------
-\babelhyphenation[ecclesiasticlatin]{pro-pter}
-\babelhyphenation[ecclesiasticlatin]{sic-ut}
+\babelhyphenation[ecclesiasticallatin]{pro-pter}
+\babelhyphenation[ecclesiasticallatin]{sic-ut}
 \usepackage[compact,nobottomtitles]{titlesec}
 \usepackage{fancyhdr}
 \usepackage{needspace}
@@ -88,6 +89,7 @@ Numbers=OldStyle]
   \gresetinitiallines{1}
 }
 
+%%%%%%%%%%%%%%% GREGORIO CONFIG %%%%%%%%%%%%%%%
 %% sets * and † to font called via fontspec
 \def\GreStar{*}
 \def\GreDagger{†}
@@ -147,14 +149,11 @@ Numbers=OldStyle]
 
 
 \NewDocumentCommand{\rubrique}{m}{%
-    {%
-        \fontsize{10}{12}%
-        \selectfont%
-        \textit{%
-        %
-        #1%
-    }%
-    }}
+  \begingroup
+    \fontsize{8}{10}\selectfont\itshape
+    #1\par
+  \endgroup
+}
     
 %% macro to print normal text inside of rubric (name of a chant or prayer, etc.)
 
@@ -192,12 +191,17 @@ Numbers=OldStyle]
  
 \NewDocumentCommand{\header}{m}{\setheaders{{\scshape\addfontfeature{LetterSpace=5.0}#1}}{{\scshape\addfontfeature{LetterSpace=5.0} #1}}}
 
-\addto\captionsecclesiasticlatin{\renewcommand\contentsname{\centerline{Table of Contents. Table de matières.}}}
+\addto\captionsecclesiasticallatin{\renewcommand\contentsname{\centerline{Table of Contents. Table de matières.}}}
 
 \NewDocumentEnvironment{enpars}{}
   {\begin{otherlanguage*}{english}}
   {\par\end{otherlanguage*}}
   
-  \NewDocumentEnvironment{frpars}{}
-  {\begin{otherlanguage*}{french}}
+\makeatletter
+\NewDocumentEnvironment{frpars}{s}
+  {\begin{otherlanguage*}{french}%
+   \@restorepar\everypar{}\@endpefalse
+   \par
+   \IfBooleanT{#1}{\noindent}}
   {\par\end{otherlanguage*}}
+\makeatother
